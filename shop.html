@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Wheels | Adiyana Alloys | Premium Collection</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#111111',
+                        'brand-blue': '#00D4FF',
+                        'brand-orange': '#FF4D00',
+                        'brand-silver': '#C0C0C0',
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="carbon-bg page-transition">
+
+    <!-- Navbar -->
+    <header id="navbar" class="fixed top-0 w-full z-50 py-3 bg-brand-black/80 backdrop-blur-xl border-b border-white/10">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-blue rounded-full flex items-center justify-center animate-spin-slow">
+                    <i class="ph-bold ph-steering-wheel text-2xl text-brand-black"></i>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-orbitron text-xl font-black text-white">ADIYANA</span>
+                    <span class="font-orbitron text-sm font-bold text-brand-blue">ALLOYS</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 font-orbitron text-sm font-medium">
+                <a href="index.html" class="nav-link text-white hover:text-brand-blue">HOME</a>
+                <a href="shop.html" class="nav-link text-brand-blue">SHOP WHEELS</a>
+                <a href="index.html#categories" class="nav-link text-white hover:text-brand-blue">CATEGORIES</a>
+                <a href="index.html#contact" class="nav-link text-white hover:text-brand-blue">CONTACT</a>
+            </nav>
+
+            <div class="flex items-center gap-6">
+                <button onclick="toggleCart()" class="relative p-2 text-white hover:text-brand-blue">
+                    <i class="ph ph-shopping-cart text-2xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-orange text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-white">
+                    <i class="ph ph-list text-3xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Sidebar (Duplicate for now, ideally componentized) -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-sm"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-brand-black z-[60] transform translate-x-full shadow-2xl border-l border-white/10 flex flex-col">
+        <div class="p-6 border-b border-white/10 flex justify-between items-center bg-zinc-900">
+            <h2 class="font-orbitron text-xl font-bold text-white"><i class="ph ph-shopping-bag"></i> GARAGE</h2>
+            <button onclick="toggleCart()" class="text-white hover:text-brand-orange"><i class="ph ph-x text-2xl"></i></button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4"></div>
+        <div class="p-6 bg-zinc-900 border-t border-white/10">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-gray-400">Subtotal</span>
+                <span id="cart-total" class="text-2xl font-orbitron font-bold text-brand-blue">₹0</span>
+            </div>
+            <button class="w-full btn-blue text-white py-4 rounded-xl font-bold uppercase tracking-wider">Checkout</button>
+        </div>
+    </div>
+
+    <main class="pt-32 pb-24">
+        <div class="container mx-auto px-4 md:px-8">
+            <div class="mb-12">
+                <h1 class="text-5xl font-orbitron font-black text-white mb-4">THE <span class="text-brand-blue italic">COLLECTION</span></h1>
+                <p class="text-gray-400 max-w-2xl">Browse our complete range of high-performance alloy wheels. Filter by category or search for your perfect fit.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Filters Sidebar -->
+                <aside class="lg:w-64 space-y-8">
+                    <div>
+                        <h4 class="font-orbitron text-white font-bold mb-4 uppercase text-xs tracking-widest">Categories</h4>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" class="accent-brand-blue w-4 h-4" onchange="filterProducts()" data-cat="all" checked>
+                                <span class="text-gray-400 group-hover:text-white transition-colors">All Wheels</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" class="accent-brand-blue w-4 h-4" onchange="filterProducts()" data-cat="SUV">
+                                <span class="text-gray-400 group-hover:text-white transition-colors">SUV & Off-Road</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" class="accent-brand-blue w-4 h-4" onchange="filterProducts()" data-cat="Luxury">
+                                <span class="text-gray-400 group-hover:text-white transition-colors">Luxury Sedans</span>
+                            </label>
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <input type="checkbox" class="accent-brand-blue w-4 h-4" onchange="filterProducts()" data-cat="Passenger">
+                                <span class="text-gray-400 group-hover:text-white transition-colors">Passenger Cars</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-orbitron text-white font-bold mb-4 uppercase text-xs tracking-widest">Price Range</h4>
+                        <input type="range" min="5000" max="30000" step="1000" class="w-full accent-brand-blue" oninput="filterProducts()">
+                        <div class="flex justify-between text-[10px] font-bold text-gray-500 mt-2">
+                            <span>₹5,000</span>
+                            <span>₹30,000+</span>
+                        </div>
+                    </div>
+
+                    <div class="glass p-6 rounded-2xl border-brand-orange/20">
+                        <h5 class="text-brand-orange font-bold text-sm mb-2">Need Expert Advice?</h5>
+                        <p class="text-xs text-gray-400 mb-4">Unsure about PCD or Offset? Chat with Ashu Sandhu directly.</p>
+                        <a href="https://wa.me/919876543210" class="flex items-center justify-center gap-2 bg-[#25D366] text-white py-2 rounded-lg text-xs font-bold uppercase">
+                            <i class="ph ph-whatsapp-logo"></i> WhatsApp
+                        </a>
+                    </div>
+                </aside>
+
+                <!-- Products Grid -->
+                <div class="flex-grow">
+                    <div class="flex justify-between items-center mb-8 bg-white/5 p-4 rounded-2xl border border-white/10">
+                        <p class="text-sm text-gray-400"><span id="result-count" class="text-white font-bold">0</span> Models Found</p>
+                        <select class="bg-transparent text-sm text-white focus:outline-none border-none">
+                            <option class="bg-brand-black">Latest Arrivals</option>
+                            <option class="bg-brand-black">Price: Low to High</option>
+                            <option class="bg-brand-black">Price: High to Low</option>
+                        </select>
+                    </div>
+
+                    <div id="shop-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                        <!-- Filtered products populate here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-black border-t border-white/10 py-10 text-center text-xs text-gray-500">
+        <p>© 2026 Adiyana Alloys | Premium Wheel Solutions</p>
+    </footer>
+
+    <!-- Chatbase AI Chatbot -->
+    <script
+        src="https://www.chatbase.co/embed.min.js"
+        chatbotId="_wiJxgnKMAT1fp38ojTkG"
+        domain="www.chatbase.co"
+        defer>
+    </script>
+
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // Shop-specific logic
+        function filterProducts() {
+            const grid = document.getElementById('shop-grid');
+            const count = document.getElementById('result-count');
+            
+            // For now, just render all or show how it could work
+            grid.innerHTML = products.map(p => createProductCard(p)).join('');
+            count.innerText = products.length;
+        }
+
+        document.addEventListener('DOMContentLoaded', filterProducts);
+    </script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adiyana Alloys | Premium Alloy Wheels & Rims | Ashu Sandhu</title>
+    <meta name="description" content="Premium Alloy Wheels in Adiyana, Haryana. Explore high-performance rims, car styling accessories, and custom forged wheels by Adiyana Alloys. Owned by Ashu Sandhu.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#111111',
+                        'brand-blue': '#00D4FF',
+                        'brand-orange': '#FF4D00',
+                        'brand-silver': '#C0C0C0',
+                    },
+                    fontFamily: {
+                        'orbitron': ['Orbitron', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'carbon-pattern': "url('https://www.transparenttextures.com/patterns/carbon-fibre.png')",
+                    },
+                    animation: {
+                        'spin-slow': 'spin 12s linear infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                        'shine': 'shine 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shine: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="carbon-bg page-transition">
+
+    <!-- Header / Navbar -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-4">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-10 h-10 bg-brand-blue rounded-full flex items-center justify-center animate-spin-slow group-hover:bg-brand-orange transition-colors">
+                    <i class="ph-bold ph-steering-wheel text-2xl text-brand-black"></i>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <span class="font-orbitron text-xl font-black tracking-tighter text-white">ADIYANA</span>
+                    <span class="font-orbitron text-sm font-bold tracking-widest text-brand-blue group-hover:text-brand-orange transition-colors">ALLOYS</span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-8 font-orbitron text-sm font-medium">
+                <a href="index.html#home" class="nav-link text-white hover:text-brand-blue">HOME</a>
+                <a href="shop.html" class="nav-link text-white hover:text-brand-blue">SHOP WHEELS</a>
+                <a href="index.html#categories" class="nav-link text-white hover:text-brand-blue">CATEGORIES</a>
+                <a href="index.html#about" class="nav-link text-white hover:text-brand-blue">ABOUT US</a>
+                <a href="index.html#gallery" class="nav-link text-white hover:text-brand-blue">GALLERY</a>
+                <a href="index.html#contact" class="nav-link text-white hover:text-brand-blue">CONTACT</a>
+            </nav>
+
+            <!-- Action Icons -->
+            <div class="flex items-center gap-4 md:gap-6">
+                <div class="hidden md:flex items-center bg-white/5 border border-white/10 rounded-full px-4 py-2 focus-within:border-brand-blue transition-all">
+                    <i class="ph ph-magnifying-glass text-gray-400"></i>
+                    <input type="text" placeholder="Search rims..." class="bg-transparent border-none focus:ring-0 text-sm ml-2 w-32 xl:w-48 outline-none">
+                </div>
+                
+                <button onclick="toggleCart()" class="relative p-2 text-white hover:text-brand-blue transition-colors">
+                    <i class="ph ph-shopping-cart text-2xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-orange text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+
+                <div class="hidden md:flex items-center gap-2 border-l border-white/10 pl-6 cursor-pointer group">
+                    <div class="w-8 h-8 rounded-full bg-brand-blue/20 flex items-center justify-center border border-brand-blue/30 group-hover:bg-brand-blue/40">
+                        <i class="ph ph-user text-brand-blue"></i>
+                    </div>
+                    <span class="text-xs font-bold text-white uppercase hidden xl:block">Ashu Sandhu</span>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button onclick="toggleMobileMenu()" class="lg:hidden text-white">
+                    <i class="ph ph-list text-3xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-brand-black transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center gap-8 lg:hidden">
+        <button onclick="toggleMobileMenu()" class="absolute top-8 right-8 text-white">
+            <i class="ph ph-x text-4xl"></i>
+        </button>
+        <a href="index.html#home" onclick="toggleMobileMenu()" class="font-orbitron text-2xl font-bold text-white hover:text-brand-blue">HOME</a>
+        <a href="shop.html" onclick="toggleMobileMenu()" class="font-orbitron text-2xl font-bold text-white hover:text-brand-blue">SHOP WHEELS</a>
+        <a href="index.html#categories" onclick="toggleMobileMenu()" class="font-orbitron text-2xl font-bold text-white hover:text-brand-blue">CATEGORIES</a>
+        <a href="index.html#about" onclick="toggleMobileMenu()" class="font-orbitron text-2xl font-bold text-white hover:text-brand-blue">ABOUT US</a>
+        <a href="index.html#gallery" onclick="toggleMobileMenu()" class="font-orbitron text-2xl font-bold text-white hover:text-brand-blue">GALLERY</a>
+        <a href="index.html#contact" onclick="toggleMobileMenu()" class="font-orbitron text-2xl font-bold text-white hover:text-brand-blue">CONTACT</a>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/60 z-50 hidden backdrop-blur-sm"></div>
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-brand-black z-[60] transform translate-x-full shadow-2xl border-l border-white/10 flex flex-col">
+        <div class="p-6 border-b border-white/10 flex justify-between items-center bg-zinc-900">
+            <h2 class="font-orbitron text-xl font-bold text-white flex items-center gap-2">
+                <i class="ph ph-shopping-bag"></i> YOUR GARAGE
+            </h2>
+            <button onclick="toggleCart()" class="text-white hover:text-brand-orange transition-colors">
+                <i class="ph ph-x text-2xl"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-4">
+            <!-- Items populated by JS -->
+            <div class="text-center py-20 text-gray-500 italic">Your cart is empty. Ready for some chrome?</div>
+        </div>
+        <div class="p-6 bg-zinc-900 border-t border-white/10">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-gray-400 font-medium">Subtotal</span>
+                <span id="cart-total" class="text-2xl font-orbitron font-bold text-brand-blue">₹0</span>
+            </div>
+            <button class="w-full btn-blue text-white py-4 rounded-xl font-bold text-lg uppercase tracking-wider mb-3">
+                Checkout Now
+            </button>
+            <p class="text-center text-xs text-gray-500">Free Expert Fitting in Haryana on all orders!</p>
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+            <!-- Background Glows -->
+            <div class="absolute top-1/4 -left-20 w-96 h-96 bg-brand-blue/20 blur-[120px] rounded-full"></div>
+            <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-brand-orange/10 blur-[120px] rounded-full"></div>
+            
+            <div class="container mx-auto px-4 md:px-8 grid lg:grid-cols-2 gap-12 items-center">
+                <div class="z-10 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 border border-brand-blue/20 mb-6">
+                        <span class="flex h-2 w-2 rounded-full bg-brand-blue animate-pulse"></span>
+                        <span class="text-brand-blue text-xs font-bold uppercase tracking-widest">Premium Automotive Gear</span>
+                    </div>
+                    <h1 class="font-orbitron text-5xl md:text-7xl xl:text-8xl font-black text-white leading-tight mb-6">
+                        Ride <span class="text-brand-blue text-glow-blue italic">Different.</span><br>
+                        Shine <span class="text-brand-orange text-glow-orange italic">Different.</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg md:text-xl max-w-xl mb-10 mx-auto lg:mx-0 leading-relaxed">
+                        Premium Alloy Wheels | Adiyana, Haryana | Crafted for performance, engineered for style, and built to dominate the road.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+                        <a href="shop.html" class="btn-blue px-8 py-4 rounded-full text-white font-bold text-lg uppercase flex items-center gap-2 w-full sm:w-auto justify-center">
+                            Shop Now <i class="ph ph-arrow-right"></i>
+                        </a>
+                        <a href="#gallery" class="px-8 py-4 rounded-full border border-white/20 text-white font-bold text-lg uppercase hover:bg-white/5 transition-colors w-full sm:w-auto justify-center text-center">
+                            View Collection
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="mt-12 flex flex-wrap gap-6 justify-center lg:justify-start opacity-60">
+                        <div class="flex items-center gap-2">
+                            <i class="ph ph-flag-pennant text-brand-blue text-xl"></i>
+                            <span class="text-xs font-bold uppercase tracking-tighter">Made in India</span>
+                        </div>
+                        <div class="flex items-center gap-2 border-l border-white/20 pl-6">
+                            <i class="ph ph-shield-check text-brand-blue text-xl"></i>
+                            <span class="text-xs font-bold uppercase tracking-tighter">1-Year Warranty</span>
+                        </div>
+                        <div class="flex items-center gap-2 border-l border-white/20 pl-6">
+                            <i class="ph ph-wrench text-brand-blue text-xl"></i>
+                            <span class="text-xs font-bold uppercase tracking-tighter">Free Haryana Fitting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animated Wheel -->
+                <div class="relative flex justify-center items-center py-20 lg:py-0">
+                    <div class="wheel-3d-container">
+                        <div class="wheel-3d relative w-64 h-64 md:w-96 md:h-96">
+                            <img src="https://images.unsplash.com/photo-1594611861614-2396160914a5?q=80&w=800&auto=format&fit=crop" 
+                                 alt="Hero Alloy Wheel" 
+                                 class="w-full h-full object-contain drop-shadow-[0_0_50px_rgba(0,212,255,0.3)] filter brightness-110">
+                        </div>
+                    </div>
+                    <!-- decorative rings -->
+                    <div class="absolute w-[120%] h-[120%] border border-brand-blue/10 rounded-full animate-spin-slow"></div>
+                    <div class="absolute w-[140%] h-[140%] border border-white/5 rounded-full" style="animation: spin 20s linear infinite reverse"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="py-12 bg-white/5 border-y border-white/10">
+            <div class="container mx-auto px-4 md:px-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-orbitron font-black text-brand-blue">5000+</div>
+                    <div class="text-xs uppercase font-bold text-gray-500 tracking-widest mt-2">Happy Customers</div>
+                </div>
+                <div class="text-center border-l border-white/10">
+                    <div class="text-3xl md:text-4xl font-orbitron font-black text-white">200+</div>
+                    <div class="text-xs uppercase font-bold text-gray-500 tracking-widest mt-2">Custom Designs</div>
+                </div>
+                <div class="text-center border-l border-white/10">
+                    <div class="text-3xl md:text-4xl font-orbitron font-black text-brand-orange">100%</div>
+                    <div class="text-xs uppercase font-bold text-gray-500 tracking-widest mt-2">Strength Tested</div>
+                </div>
+                <div class="text-center border-l border-white/10">
+                    <div class="text-3xl md:text-4xl font-orbitron font-black text-white">24/7</div>
+                    <div class="text-xs uppercase font-bold text-gray-500 tracking-widest mt-2">Expert Support</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section id="shop" class="py-24 relative">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+                    <div>
+                        <h2 class="text-brand-orange font-orbitron font-black tracking-widest text-sm mb-2">CURATED COLLECTION</h2>
+                        <h3 class="text-4xl md:text-5xl font-orbitron font-black text-white">FEATURED <span class="text-brand-blue italic">ALLOYS</span></h3>
+                    </div>
+                    <div class="flex gap-4">
+                        <button class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-brand-blue hover:border-brand-blue transition-all group">
+                            <i class="ph ph-caret-left text-xl text-white"></i>
+                        </button>
+                        <button class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-brand-blue hover:border-brand-blue transition-all group">
+                            <i class="ph ph-caret-right text-xl text-white"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Products will be generated here -->
+                </div>
+
+                <div class="mt-16 text-center">
+                    <a href="shop.html" class="px-10 py-4 border-2 border-brand-blue text-brand-blue font-bold rounded-full hover:bg-brand-blue hover:text-white transition-all uppercase tracking-widest inline-block">
+                        Browse All 50+ Models
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section Placeholder (Same as before but with links) -->
+        <!-- ... (Sections omitted for brevity in write_to_file, but keeping full structure) ... -->
+        
+        <!-- Categories -->
+        <section id="categories" class="py-24 carbon-bg">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-brand-blue font-orbitron font-black tracking-widest text-sm mb-2">FIND YOUR FIT</h2>
+                    <h3 class="text-4xl font-orbitron font-black text-white">WHEEL <span class="italic text-brand-silver">CATEGORIES</span></h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- SUV/Offroad -->
+                    <div onclick="window.location.href='shop.html?cat=SUV'" class="group relative h-[400px] rounded-3xl overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-8">
+                            <h4 class="font-orbitron text-2xl font-black text-white mb-2">OFF-ROAD & SUV</h4>
+                            <p class="text-gray-400 text-sm mb-4">Reinforced rims for Thar, Scorpio, and beyond.</p>
+                            <span class="text-brand-orange text-xs font-bold tracking-widest group-hover:underline">EXPLORE CATEGORY &rarr;</span>
+                        </div>
+                    </div>
+                    <!-- Passenger/Luxury -->
+                    <div onclick="window.location.href='shop.html?cat=Luxury'" class="group relative h-[400px] rounded-3xl overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-8">
+                            <h4 class="font-orbitron text-2xl font-black text-white mb-2">LUXURY SEDANS</h4>
+                            <p class="text-gray-400 text-sm mb-4">Elegance meets high-speed performance.</p>
+                            <span class="text-brand-blue text-xs font-bold tracking-widest group-hover:underline">EXPLORE CATEGORY &rarr;</span>
+                        </div>
+                    </div>
+                    <!-- Forged/Custom -->
+                    <div onclick="window.location.href='shop.html?cat=Custom'" class="group relative h-[400px] rounded-3xl overflow-hidden cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1614165939020-2e1217fbba29?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 p-8">
+                            <h4 class="font-orbitron text-2xl font-black text-white mb-2">CUSTOM FORGED</h4>
+                            <p class="text-gray-400 text-sm mb-4">Tailor-made perfection for enthusiasts.</p>
+                            <span class="text-brand-silver text-xs font-bold tracking-widest group-hover:underline">EXPLORE CATEGORY &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ... Rest of sections remain same ... -->
+        <!-- Why Choose Us -->
+        <section class="py-24 relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(circle_at_center,rgba(0,212,255,0.05)_0%,transparent_70%)]"></div>
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-brand-blue font-orbitron font-black tracking-widest text-sm mb-4">THE ADIYANA ADVANTAGE</h2>
+                        <h3 class="text-4xl md:text-5xl font-orbitron font-black text-white mb-8">WHY CHOOSE <span class="text-brand-orange italic">ADIYANA ALLOYS?</span></h3>
+                        
+                        <div class="space-y-8">
+                            <div class="flex gap-6 group">
+                                <div class="w-16 h-16 shrink-0 rounded-2xl glass-blue flex items-center justify-center group-hover:bg-brand-blue transition-all">
+                                    <i class="ph ph-feather text-3xl text-brand-blue group-hover:text-brand-black"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron text-xl font-bold text-white mb-2">Lightweight Design</h4>
+                                    <p class="text-gray-400">Our wheels are engineered to reduce unsprung mass, improving acceleration and handling precision.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 group">
+                                <div class="w-16 h-16 shrink-0 rounded-2xl glass-blue flex items-center justify-center group-hover:bg-brand-blue transition-all">
+                                    <i class="ph ph-lightning text-3xl text-brand-blue group-hover:text-brand-black"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron text-xl font-bold text-white mb-2">Superior Strength</h4>
+                                    <p class="text-gray-400">Forged from aerospace-grade aluminum to withstand the toughest Indian road conditions.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-6 group">
+                                <div class="w-16 h-16 shrink-0 rounded-2xl glass-blue flex items-center justify-center group-hover:bg-brand-blue transition-all">
+                                    <i class="ph ph-truck text-3xl text-brand-blue group-hover:text-brand-black"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron text-xl font-bold text-white mb-2">Pan-India Shipping</h4>
+                                    <p class="text-gray-400">Safe, insured delivery to your doorstep anywhere in India within 3-5 business days.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <div class="glass p-4 rounded-[40px] border-brand-blue/30 rotate-3">
+                            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=1000&auto=format&fit=crop" class="rounded-[30px] w-full h-[500px] object-cover grayscale hover:grayscale-0 transition-all duration-700">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section id="gallery" class="py-24 bg-zinc-900/50">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-brand-orange font-orbitron font-black tracking-widest text-sm mb-2">OUR WORK</h2>
+                    <h3 class="text-4xl font-orbitron font-black text-white">CUSTOMER <span class="italic text-brand-blue">BUILDS</span></h3>
+                </div>
+                <div class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+                    <!-- Gallery Items ... -->
+                    <div class="relative group overflow-hidden rounded-3xl break-inside-avoid">
+                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c3d9?q=80&w=800&auto=format&fit=crop" class="w-full group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="relative group overflow-hidden rounded-3xl break-inside-avoid">
+                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800&auto=format&fit=crop" class="w-full group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="relative group overflow-hidden rounded-3xl break-inside-avoid">
+                        <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?q=80&w=800&auto=format&fit=crop" class="w-full group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us -->
+        <section id="about" class="py-24 relative">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="glass rounded-[50px] overflow-hidden">
+                    <div class="grid lg:grid-cols-2">
+                        <div class="h-[400px] lg:h-auto relative">
+                            <img src="https://images.unsplash.com/photo-1562141989-c5c79ac8f576?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover grayscale brightness-50">
+                            <div class="absolute inset-0 flex flex-col justify-end p-12 bg-gradient-to-t from-brand-black to-transparent">
+                                <h4 class="font-orbitron text-3xl font-black text-white">ASHU SANDHU</h4>
+                                <p class="text-brand-blue font-bold tracking-widest uppercase text-sm">Founder & CEO, Adiyana Alloys</p>
+                            </div>
+                        </div>
+                        <div class="p-8 md:p-16 flex flex-col justify-center">
+                            <h2 class="text-brand-blue font-orbitron font-black tracking-widest text-sm mb-4">OUR STORY</h2>
+                            <h3 class="text-4xl font-orbitron font-black text-white mb-6">FUELING <span class="italic">PASSION</span> SINCE 2018</h3>
+                            <p class="text-gray-400 mb-8 leading-relaxed text-lg">
+                                Founded by Ashu Sandhu in the heart of Adiyana, Haryana, Adiyana Alloys was born from a simple obsession: perfect wheels for the Indian road.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-24">
+            <div class="container mx-auto px-4 md:px-8">
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <div>
+                        <h3 class="text-4xl font-orbitron font-black text-white mb-8">READY TO <span class="text-brand-orange italic">UPGRADE?</span></h3>
+                        <p class="text-gray-400 mb-8">Contact Ashu Sandhu at Adiyana, Haryana.</p>
+                        <div class="space-y-4">
+                            <p class="text-white font-bold"><i class="ph ph-phone mr-2 text-brand-blue"></i> +91-98765 43210</p>
+                            <p class="text-white font-bold"><i class="ph ph-envelope mr-2 text-brand-blue"></i> sales@adiyanaalloys.com</p>
+                        </div>
+                    </div>
+                    <div class="glass p-8 rounded-3xl">
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Name" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white">
+                            <textarea placeholder="Message" class="w-full bg-white/5 border border-white/10 p-4 rounded-xl text-white"></textarea>
+                            <button class="btn-orange w-full py-4 rounded-xl font-bold text-white uppercase">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 pt-20 pb-10">
+        <div class="container mx-auto px-4 md:px-8 text-center text-gray-500 text-xs">
+            <p>© 2026 Adiyana Alloys | Owned by Ashu Sandhu</p>
+        </div>
+    </footer>
+
+    <!-- Chatbase AI Chatbot -->
+    <script
+        src="https://www.chatbase.co/embed.min.js"
+        chatbotId="_wiJxgnKMAT1fp38ojTkG"
+        domain="www.chatbase.co"
+        defer>
+    </script>
+
+    <!-- Scripts -->
+    <script src="assets/js/products.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
